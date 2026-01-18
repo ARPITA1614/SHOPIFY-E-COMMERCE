@@ -1,0 +1,29 @@
+<h1>Shopify Shopping Application </h1>
+<p><%= notice %></p>
+<%= link_to 'Add new Product', new_product_path %>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% @products.each do |prod| %>
+        <tr >
+            <td><%= prod.name %></td>
+            <td>Rs.<%= prod.price %></td>
+            <td><%= prod.description %></td>
+            <td><%= link_to 'Show', prod %></td>
+            <td><%= link_to 'Edit', edit_product_path(prod) %></td>
+             <td><%= button_to 'Delete', prod, method: :delete, form: { data: { turbo_confirm: " Are you sure?"}} %></td>
+            <td><%= button_to 'Add', cart_products_path(product_id: prod.id), method: :post %></td>
+
+
+        </tr>
+        <% end %>
+    </tbody>
+</table>
+

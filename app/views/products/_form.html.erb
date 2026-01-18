@@ -1,0 +1,17 @@
+<%= form_with model: @product do |prod| %>
+<div>
+    <%= prod.label :name %></br>
+    <%= prod.text_field :name %></br>
+</div>
+<div>
+    <%= prod.label :price %></br>
+    <%= prod.text_field :price %></br>
+</div>
+<div>
+    <%= prod.label :description %></br>
+    <%= prod.text_field :description %></br>
+</div>
+<div>
+    <%= prod.submit "Create Product" %></br>
+</div>
+<% end %>

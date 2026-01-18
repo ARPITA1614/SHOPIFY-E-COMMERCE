@@ -1,0 +1,40 @@
+<h1>Cart</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @cart.cart_products.each do |cart_product| %>
+      <tr>
+        <td><%= cart_product.product.name %></td>
+        <td><%= cart_product.product.price %></td>
+        <td>
+          <%= button_to "-", 
+                cart_product_path(cart_product, operation: "decrease"),
+                method: :patch %>
+
+          <%= cart_product.quantity %>
+
+          <%= button_to "+", 
+                cart_product_path(cart_product, operation: "increase"),
+                method: :patch %>
+        </td>
+        <td>
+          <%= button_to "Delete",
+                cart_product_path(cart_product),
+                method: :delete,
+                form: { data: { turbo_confirm: "Are you sure?" } } %>
+        </td>
+      </tr>
+    <% end %>
+    <p>Total: <%= @cart.cart_products.sum { |cp| cp.product.price * cp.quantity } %></p>
+
+  </tbody>
+</table>
